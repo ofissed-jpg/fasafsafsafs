@@ -1,0 +1,25 @@
+name: Build fff.exe
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build with MinGW g++
+        shell: cmd
+        run: |
+          g++ -std=c++17 -O2 fff.cpp interception.dll -lwinmm -lshell32 -luser32 -lgdi32 -municode -o fff.exe
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: fff-windows
+          path: |
+            fff.exe
+            interception.dll
